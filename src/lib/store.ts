@@ -1,5 +1,17 @@
 import { create } from "zustand";
+import { persist } from "zustand/middleware";
 import { Trip, SubCategory, Place, Guide, GuideAssignment } from "./types";
+
+export interface AppPage {
+  id: string;
+  name: string;
+  path: string;
+  icon: string;
+  enabled: boolean;
+  order: number;
+  type: "core" | "custom";
+  description?: string;
+}
 
 interface AppState {
   trips: Trip[];
@@ -7,6 +19,7 @@ interface AppState {
   places: Place[];
   guides: Guide[];
   assignments: GuideAssignment[];
+  pages: AppPage[];
   
   // Trip actions
   addTrip: (trip: Omit<Trip, "id" | "createdAt">) => void;
@@ -32,14 +45,35 @@ interface AppState {
   addAssignment: (assignment: Omit<GuideAssignment, "id" | "createdAt">) => void;
   deleteAssignment: (id: string) => void;
   checkGuideAvailability: (guideId: string, date: string, time: string) => boolean;
+  
+  // Page management actions
+  updatePage: (id: string, updates: Partial<AppPage>) => void;
+  reorderPages: (pages: AppPage[]) => void;
+  addPage: (page: Omit<AppPage, "id" | "order">) => void;
+  deletePage: (id: string) => void;
 }
 
-export const useAppStore = create<AppState>((set, get) => ({
-  trips: [],
-  subCategories: [],
-  places: [],
-  guides: [],
-  assignments: [],
+const defaultPages: AppPage[] = [
+  { id: "dashboard", name: "Dashboard", path: "/", icon: "Home", enabled: true, order: 0, type: "core" },
+  { id: "trips", name: "Trips", path: "/trips", icon: "Plane", enabled: true, order: 1, type: "core", description: "Manage pilgrimage trips" },
+  { id: "places", name: "Places", path: "/places", icon: "MapPin", enabled: true, order: 2, type: "core", description: "Organize places" },
+  { id: "guides", name: "Guides", path: "/guides", icon: "Users", enabled: true, order: 3, type: "core", description: "Track guide availability" },
+  { id: "assign-guide", name: "Assign Guide", path: "/assign-guide", icon: "UserCheck", enabled: true, order: 4, type: "core", description: "Match guides with tourists" },
+  { id: "page-manager", name: "Page Manager", path: "/page-manager", icon: "Settings2", enabled: true, order: 5, type: "core", description: "Manage app pages" },
+  { id: "settings", name: "Settings", path: "/settings", icon: "Settings", enabled: true, order: 6, type: "core" },
+  { id: "notifications", name: "Notifications", path: "/notifications", icon: "Bell", enabled: true, order: 7, type: "core" },
+  { id: "reports", name: "Reports", path: "/reports", icon: "FileText", enabled: true, order: 8, type: "core" },
+];
+
+export const useAppStore = create<AppState>()(
+  persist(
+    (set, get) => ({
+      trips: [],
+      subCategories: [],
+      places: [],
+      guides: [],
+      assignments: [],
+      pages: defaultPages,
   
   // Trip actions
   addTrip: (trip) => set((state) => ({
@@ -148,5 +182,29 @@ export const useAppStore = create<AppState>((set, get) => ({
     return !state.assignments.some(
       (a) => a.guideId === guideId && a.date === date && a.time === time
     );
-  }
-}));
+  },
+  
+  // Page management actions
+  updatePage: (id, updates) => set((state) => ({
+    pages: state.pages.map((p) => p.id === id ? { ...p, ...updates } : p)
+  })),
+  
+  reorderPages: (pages) => set({ pages }),
+  
+  addPage: (page) => set((state) => ({
+    pages: [...state.pages, { 
+      ...page, 
+      id: crypto.randomUUID(), 
+      order: state.pages.length 
+    }]
+  })),
+  
+  deletePage: (id) => set((state) => ({
+    pages: state.pages.filter((p) => p.id !== id)
+  }))
+    }),
+    {
+      name: "wiff-storage",
+    }
+  )
+);

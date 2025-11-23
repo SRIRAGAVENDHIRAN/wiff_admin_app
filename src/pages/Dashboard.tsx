@@ -1,40 +1,26 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Plane, MapPin, Users, UserCheck } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-
-const features = [
-  {
-    title: "Trips Management",
-    description: "Create and manage pilgrimage trips with dynamic categories",
-    icon: Plane,
-    path: "/trips",
-    gradient: "from-primary to-primary/70"
-  },
-  {
-    title: "Places Management",
-    description: "Organize places across trips and sub-categories",
-    icon: MapPin,
-    path: "/places",
-    gradient: "from-secondary to-secondary/70"
-  },
-  {
-    title: "Guides Management",
-    description: "Track guide availability and manage their profiles",
-    icon: Users,
-    path: "/guides",
-    gradient: "from-primary/80 to-accent"
-  },
-  {
-    title: "Assign Guides",
-    description: "Match guides with tourists for seamless journeys",
-    icon: UserCheck,
-    path: "/assign-guide",
-    gradient: "from-secondary/80 to-primary/60"
-  }
-];
+import { useAppStore } from "@/lib/store";
+import * as LucideIcons from "lucide-react";
 
 export default function Dashboard() {
   const navigate = useNavigate();
+  const pages = useAppStore((state) => state.pages);
+  
+  const features = pages
+    .filter((p) => p.enabled && p.id !== "dashboard" && p.description)
+    .sort((a, b) => a.order - b.order)
+    .slice(0, 6)
+    .map((page) => {
+      const Icon = (LucideIcons as any)[page.icon] || LucideIcons.Circle;
+      return {
+        title: page.name,
+        description: page.description || "",
+        icon: Icon,
+        path: page.path,
+        gradient: "from-primary to-primary/70"
+      };
+    });
 
   return (
     <div className="space-y-8 animate-fade-in">
@@ -53,7 +39,7 @@ export default function Dashboard() {
         {features.map((feature, index) => (
           <Card
             key={feature.title}
-            className="cursor-pointer hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border-2 hover:border-primary/50 animate-scale-in"
+            className="cursor-pointer hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border-2 hover:border-primary/50 animate-scale-in bg-card/60 backdrop-blur-md"
             style={{ animationDelay: `${index * 100}ms` }}
             onClick={() => navigate(feature.path)}
           >
@@ -77,19 +63,19 @@ export default function Dashboard() {
 
       {/* Quick Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto mt-8">
-        <div className="bg-card border rounded-lg p-4 text-center">
+        <div className="bg-card/60 backdrop-blur-md border border-border/50 rounded-lg p-4 text-center">
           <p className="text-3xl font-bold text-primary">0</p>
           <p className="text-sm text-muted-foreground">Active Trips</p>
         </div>
-        <div className="bg-card border rounded-lg p-4 text-center">
+        <div className="bg-card/60 backdrop-blur-md border border-border/50 rounded-lg p-4 text-center">
           <p className="text-3xl font-bold text-primary">0</p>
           <p className="text-sm text-muted-foreground">Total Places</p>
         </div>
-        <div className="bg-card border rounded-lg p-4 text-center">
+        <div className="bg-card/60 backdrop-blur-md border border-border/50 rounded-lg p-4 text-center">
           <p className="text-3xl font-bold text-secondary">0</p>
           <p className="text-sm text-muted-foreground">Guides Available</p>
         </div>
-        <div className="bg-card border rounded-lg p-4 text-center">
+        <div className="bg-card/60 backdrop-blur-md border border-border/50 rounded-lg p-4 text-center">
           <p className="text-3xl font-bold text-secondary">0</p>
           <p className="text-sm text-muted-foreground">Assignments</p>
         </div>
