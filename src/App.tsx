@@ -14,6 +14,7 @@ import Settings from "./pages/Settings";
 import Notifications from "./pages/Notifications";
 import Reports from "./pages/Reports";
 import NotFound from "./pages/NotFound";
+import Login from "./pages/Login";
 
 const queryClient = new QueryClient();
 
@@ -24,6 +25,7 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <Routes>
+          <Route path="/login" element={<Login />} />
           <Route path="/" element={<Layout><Dashboard /></Layout>} />
           <Route path="/trips" element={<Layout><Trips /></Layout>} />
           <Route path="/places" element={<Layout><Places /></Layout>} />

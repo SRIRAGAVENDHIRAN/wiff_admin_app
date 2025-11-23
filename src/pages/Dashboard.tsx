@@ -1,4 +1,5 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { useAppStore } from "@/lib/store";
 import * as LucideIcons from "lucide-react";
@@ -35,27 +36,27 @@ export default function Dashboard() {
       </div>
 
       {/* Feature Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-6xl mx-auto">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
         {features.map((feature, index) => (
           <Card
             key={feature.title}
-            className="cursor-pointer hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border-2 hover:border-primary/50 animate-scale-in bg-card/60 backdrop-blur-md"
+            className="cursor-pointer hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border-2 hover:border-primary/50 animate-scale-in bg-card/60 backdrop-blur-md lg:aspect-square flex flex-col"
             style={{ animationDelay: `${index * 100}ms` }}
             onClick={() => navigate(feature.path)}
           >
-            <CardHeader>
+            <CardHeader className="flex-1">
               <div className={`w-12 h-12 rounded-lg bg-gradient-to-br ${feature.gradient} flex items-center justify-center mb-4`}>
                 <feature.icon className="h-6 w-6 text-white" />
               </div>
-              <CardTitle className="text-xl">{feature.title}</CardTitle>
-              <CardDescription className="text-base">
+              <CardTitle className="text-xl text-white">{feature.title}</CardTitle>
+              <CardDescription className="text-base text-white/80">
                 {feature.description}
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <p className="text-sm text-primary font-medium hover:underline">
+              <Button variant="outline" className="w-full border-2 border-white/30 text-white hover:bg-white/10 hover:text-white">
                 Manage now →
-              </p>
+              </Button>
             </CardContent>
           </Card>
         ))}
