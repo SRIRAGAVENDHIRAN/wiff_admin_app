@@ -1,7 +1,6 @@
 import { ReactNode } from "react";
-import { SidebarProvider } from "@/components/ui/sidebar";
-import { AppSidebar } from "@/components/AppSidebar";
-import { NavbarHeader } from "@/components/NavbarHeader";
+import { Navbar } from "@/components/Navbar";
+import islamicBanner from "@/assets/islamic-banner.jpg";
 
 interface LayoutProps {
   children: ReactNode;
@@ -9,16 +8,16 @@ interface LayoutProps {
 
 export const Layout = ({ children }: LayoutProps) => {
   return (
-    <SidebarProvider>
-      <div className="flex min-h-screen w-full bg-background">
-        <AppSidebar />
-        <div className="flex-1 flex flex-col">
-          <NavbarHeader />
-          <main className="flex-1 p-6 md:p-8">
-            {children}
-          </main>
-        </div>
+    <div 
+      className="min-h-screen bg-cover bg-center bg-fixed"
+      style={{ backgroundImage: `url(${islamicBanner})` }}
+    >
+      <div className="min-h-screen bg-background/60 backdrop-blur-sm">
+        <Navbar />
+        <main className="container mx-auto p-6 md:p-8">
+          {children}
+        </main>
       </div>
-    </SidebarProvider>
+    </div>
   );
 };

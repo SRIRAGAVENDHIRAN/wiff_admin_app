@@ -9,6 +9,7 @@ import Trips from "./pages/Trips";
 import Places from "./pages/Places";
 import Guides from "./pages/Guides";
 import AssignGuide from "./pages/AssignGuide";
+import PageManager from "./pages/PageManager";
 import Settings from "./pages/Settings";
 import Notifications from "./pages/Notifications";
 import Reports from "./pages/Reports";
@@ -28,6 +29,7 @@ const App = () => (
           <Route path="/places" element={<Layout><Places /></Layout>} />
           <Route path="/guides" element={<Layout><Guides /></Layout>} />
           <Route path="/assign-guide" element={<Layout><AssignGuide /></Layout>} />
+          <Route path="/page-manager" element={<Layout><PageManager /></Layout>} />
           <Route path="/settings" element={<Layout><Settings /></Layout>} />
           <Route path="/notifications" element={<Layout><Notifications /></Layout>} />
           <Route path="/reports" element={<Layout><Reports /></Layout>} />
