@@ -1,10 +1,12 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { AlertCircle } from "lucide-react";
+import { useAuth } from "@/hooks/useAuth";
 import islamicBanner from "@/assets/islamic-banner.jpg";
 
 export default function Login() {
@@ -12,6 +14,16 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  
+  const navigate = useNavigate();
+  const { isAuthenticated, login } = useAuth();
+
+  // Redirect to dashboard if already authenticated
+  useEffect(() => {
+    if (isAuthenticated) {
+      navigate('/dashboard');
+    }
+  }, [isAuthenticated, navigate]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -35,11 +47,20 @@ export default function Login() {
 
     setIsLoading(true);
     
-    // Simulate login - Replace with your backend logic
-    setTimeout(() => {
+    try {
+      const result = await login(username, password);
+      if (result.success) {
+        // Navigate to dashboard on successful login
+        navigate('/dashboard');
+      } else {
+        setError(result.error || "Login failed. Please try again.");
+      }
+    } catch (err) {
+      setError("An unexpected error occurred. Please try again.");
+      console.error('Login error:', err);
+    } finally {
       setIsLoading(false);
-      // Handle your login logic here
-    }, 1000);
+    }
   };
 
   return (

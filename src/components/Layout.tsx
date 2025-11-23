@@ -12,7 +12,7 @@ export const Layout = ({ children }: LayoutProps) => {
       className="min-h-screen bg-cover bg-center bg-fixed"
       style={{ backgroundImage: `url(${islamicBanner})` }}
     >
-      <div className="min-h-screen bg-background/20">
+      <div className="min-h-screen">
         <Navbar />
         <main className="container mx-auto p-6 md:p-8">
           {children}

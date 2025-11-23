@@ -40,7 +40,7 @@ export default function Dashboard() {
         {features.map((feature, index) => (
           <Card
             key={feature.title}
-            className="cursor-pointer hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border-2 hover:border-primary/50 animate-scale-in bg-card/60 backdrop-blur-md lg:aspect-square flex flex-col"
+            className="cursor-pointer hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border-2 hover:border-primary/50 animate-scale-in bg-card/20 backdrop-blur-md flex flex-col"
             style={{ animationDelay: `${index * 100}ms` }}
             onClick={() => navigate(feature.path)}
           >
@@ -54,7 +54,7 @@ export default function Dashboard() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <Button variant="outline" className="w-full border-2 border-white/30 text-white hover:bg-white/10 hover:text-white">
+              <Button variant="outline" className="w-full border-2 border-white/30 hover:bg-white/10 hover:text-white">
                 Manage now →
               </Button>
             </CardContent>
