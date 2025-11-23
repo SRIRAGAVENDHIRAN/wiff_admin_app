@@ -60,9 +60,6 @@ const defaultPages: AppPage[] = [
   { id: "guides", name: "Guides", path: "/guides", icon: "Users", enabled: true, order: 3, type: "core", description: "Track guide availability" },
   { id: "assign-guide", name: "Assign Guide", path: "/assign-guide", icon: "UserCheck", enabled: true, order: 4, type: "core", description: "Match guides with tourists" },
   { id: "page-manager", name: "Page Manager", path: "/page-manager", icon: "Settings2", enabled: true, order: 5, type: "core", description: "Manage app pages" },
-  { id: "settings", name: "Settings", path: "/settings", icon: "Settings", enabled: true, order: 6, type: "core" },
-  { id: "notifications", name: "Notifications", path: "/notifications", icon: "Bell", enabled: true, order: 7, type: "core" },
-  { id: "reports", name: "Reports", path: "/reports", icon: "FileText", enabled: true, order: 8, type: "core" },
 ];
 
 export const useAppStore = create<AppState>()(
