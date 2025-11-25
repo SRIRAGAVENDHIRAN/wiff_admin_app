@@ -37,8 +37,6 @@ export default function Guides() {
     phone: "",
     whatsapp: "",
     email: "",
-    status: "active" as "active" | "inactive",
-    workingStatus: "free" as "free" | "busy"
   });
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -50,6 +48,8 @@ export default function Guides() {
 
     const guideData = {
       ...formData,
+      status: "active" as const,
+      workingStatus: "free" as const,
       totalBookings: 0,
       upcomingBookings: 0,
       assignedTrips: []
@@ -65,7 +65,7 @@ export default function Guides() {
 
     setIsOpen(false);
     setEditingId(null);
-    setFormData({ name: "", phoneCode: "+966", phone: "", whatsapp: "", email: "", status: "active", workingStatus: "free" });
+    setFormData({ name: "", phoneCode: "+966", phone: "", whatsapp: "", email: "" });
   };
 
   const handleEdit = (id: string) => {
@@ -77,8 +77,6 @@ export default function Guides() {
         phone: guide.phone,
         whatsapp: guide.whatsapp,
         email: guide.email,
-        status: guide.status,
-        workingStatus: guide.workingStatus
       });
       setEditingId(id);
       setIsOpen(true);
@@ -99,7 +97,7 @@ export default function Guides() {
           <h1 className="text-3xl font-bold">Guides Management</h1>
           <p className="text-muted-foreground">Track guide availability and manage profiles</p>
         </div>
-        <Button onClick={() => { setIsOpen(true); setEditingId(null); setFormData({ name: "", phoneCode: "+966", phone: "", whatsapp: "", email: "", status: "active", workingStatus: "free" }); }}>
+        <Button onClick={() => { setIsOpen(true); setEditingId(null); setFormData({ name: "", phoneCode: "+966", phone: "", whatsapp: "", email: "" }); }}>
           <Plus className="mr-2 h-4 w-4" /> Add Guide
         </Button>
       </div>
@@ -237,19 +235,6 @@ export default function Guides() {
                   placeholder="guide@example.com"
                   required
                 />
-              </div>
-
-              <div>
-                <Label htmlFor="status">Status</Label>
-                <Select value={formData.status} onValueChange={(value) => setFormData({ ...formData, status: value as "active" | "inactive" })}>
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="active">Active</SelectItem>
-                    <SelectItem value="inactive">Inactive</SelectItem>
-                  </SelectContent>
-                </Select>
               </div>
             </div>
             <DialogFooter className="mt-6">
