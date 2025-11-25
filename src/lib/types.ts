@@ -29,11 +29,10 @@ export interface Place {
 export interface Guide {
   id: string;
   name: string;
-  age: number;
-  gender: "male" | "female";
-  languages: string[];
-  experience: string;
-  photo?: string;
+  phoneCode: string;
+  phone: string;
+  whatsapp: string;
+  email: string;
   status: "active" | "inactive";
   workingStatus: "free" | "busy";
   totalBookings: number;
