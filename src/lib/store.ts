@@ -62,12 +62,70 @@ const defaultPages: AppPage[] = [
   { id: "page-manager", name: "Page Manager", path: "/page-manager", icon: "Settings2", enabled: true, order: 5, type: "core", description: "Manage app pages" },
 ];
 
+const defaultTrips: Trip[] = [
+  { id: "trip-1", name: "Umrah", description: "Complete Umrah pilgrimage package", createdAt: new Date() },
+  { id: "trip-2", name: "Mecca", description: "Explore the holy city of Mecca", createdAt: new Date() },
+  { id: "trip-3", name: "Madinah", description: "Visit the Prophet's city", createdAt: new Date() },
+];
+
+const defaultSubCategories: SubCategory[] = [
+  { id: "sub-1", tripId: "trip-3", name: "Inside City", createdAt: new Date() },
+  { id: "sub-2", tripId: "trip-3", name: "Outside City", createdAt: new Date() },
+];
+
+const defaultPlaces: Place[] = [
+  {
+    id: "place-1",
+    tripId: "trip-3",
+    subCategoryId: "sub-1",
+    name: "Al-Masjid an-Nabawi",
+    address: "Madinah, Saudi Arabia",
+    description: "The Prophet's Mosque, one of the largest mosques in the world",
+    images: [],
+    googleMapLink: "https://maps.google.com",
+    createdAt: new Date()
+  },
+  {
+    id: "place-2",
+    tripId: "trip-3",
+    subCategoryId: "sub-1",
+    name: "Quba Mosque",
+    address: "Quba, Madinah, Saudi Arabia",
+    description: "The first mosque built in Islam",
+    images: [],
+    googleMapLink: "https://maps.google.com",
+    createdAt: new Date()
+  },
+  {
+    id: "place-3",
+    tripId: "trip-3",
+    subCategoryId: "sub-2",
+    name: "Mount Uhud",
+    address: "Outside Madinah, Saudi Arabia",
+    description: "Historic mountain site of the Battle of Uhud",
+    images: [],
+    googleMapLink: "https://maps.google.com",
+    createdAt: new Date()
+  },
+  {
+    id: "place-4",
+    tripId: "trip-3",
+    subCategoryId: "sub-2",
+    name: "Qiblatain Mosque",
+    address: "Northwest of Madinah, Saudi Arabia",
+    description: "Mosque where the Qibla direction was changed",
+    images: [],
+    googleMapLink: "https://maps.google.com",
+    createdAt: new Date()
+  },
+];
+
 export const useAppStore = create<AppState>()(
   persist(
     (set, get) => ({
-      trips: [],
-      subCategories: [],
-      places: [],
+      trips: defaultTrips,
+      subCategories: defaultSubCategories,
+      places: defaultPlaces,
       guides: [],
       assignments: [],
       pages: defaultPages,

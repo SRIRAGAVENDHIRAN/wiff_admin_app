@@ -162,7 +162,7 @@ export default function AssignGuide() {
                   <option value="">Select an available guide</option>
                   {availableGuides.map((guide) => (
                     <option key={guide.id} value={guide.id}>
-                      {guide.name} - {guide.languages.join(", ")}
+                      {guide.name} - {guide.email}
                     </option>
                   ))}
                 </select>
