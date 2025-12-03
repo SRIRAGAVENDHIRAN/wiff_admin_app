@@ -16,6 +16,8 @@ import Notifications from "./pages/Notifications";
 import Reports from "./pages/Reports";
 import NotFound from "./pages/NotFound";
 import Login from "./pages/Login";
+import ManualBookingDropdown from "./pages/ManualBookingDropdown";
+import ManualBookingStepper from "./pages/ManualBookingStepper";
 
 const queryClient = new QueryClient();
 
@@ -37,6 +39,8 @@ const App = () => (
           <Route path="/settings" element={<Layout><Settings /></Layout>} />
           <Route path="/notifications" element={<Layout><Notifications /></Layout>} />
           <Route path="/reports" element={<Layout><Reports /></Layout>} />
+          <Route path="/booking-dropdown" element={<Layout><ManualBookingDropdown /></Layout>} />
+          <Route path="/booking-stepper" element={<Layout><ManualBookingStepper /></Layout>} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
