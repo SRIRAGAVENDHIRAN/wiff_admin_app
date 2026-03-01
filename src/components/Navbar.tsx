@@ -1,4 +1,4 @@
-import { User, Menu, ChevronDown, ListChecks, GitBranch } from "lucide-react";
+import { User, Menu, ChevronDown, ListChecks, GitBranch, BookOpen } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { NavLink } from "@/components/NavLink";
 import { useAppStore } from "@/lib/store";
@@ -56,6 +56,10 @@ export const Navbar = () => {
               </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56">
+              <DropdownMenuItem onClick={() => navigate("/bookings")} className="cursor-pointer">
+                <BookOpen className="h-4 w-4 mr-2" />
+                Total Bookings
+              </DropdownMenuItem>
               <DropdownMenuItem onClick={() => navigate("/booking-dropdown")} className="cursor-pointer">
                 <ListChecks className="h-4 w-4 mr-2" />
                 Quick Booking (Dropdown)
@@ -97,6 +101,9 @@ export const Navbar = () => {
                 {/* Mobile Booking Links */}
                 <div className="border-t border-border/40 pt-2 mt-2">
                   <p className="px-4 py-1 text-xs font-semibold text-muted-foreground uppercase">Bookings</p>
+                  <NavLink to="/bookings" className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-md hover:bg-accent/50" activeClassName="text-primary bg-accent/80">
+                    <div className="flex items-center gap-2"><BookOpen className="h-4 w-4" />Total Bookings</div>
+                  </NavLink>
                   <NavLink to="/booking-dropdown" className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-md hover:bg-accent/50" activeClassName="text-primary bg-accent/80">
                     <div className="flex items-center gap-2"><ListChecks className="h-4 w-4" />Quick Booking</div>
                   </NavLink>
