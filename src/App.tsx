@@ -18,6 +18,7 @@ import NotFound from "./pages/NotFound";
 import Login from "./pages/Login";
 import ManualBookingDropdown from "./pages/ManualBookingDropdown";
 import ManualBookingStepper from "./pages/ManualBookingStepper";
+import Bookings from "./pages/Bookings";
 
 const queryClient = new QueryClient();
 
@@ -41,6 +42,7 @@ const App = () => (
           <Route path="/reports" element={<Layout><Reports /></Layout>} />
           <Route path="/booking-dropdown" element={<Layout><ManualBookingDropdown /></Layout>} />
           <Route path="/booking-stepper" element={<Layout><ManualBookingStepper /></Layout>} />
+          <Route path="/bookings" element={<Layout><Bookings /></Layout>} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
