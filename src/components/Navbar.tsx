@@ -21,7 +21,7 @@ export const Navbar = () => {
   };
 
   return (
-    <nav className="sticky top-0 z-50 w-full border-b border-border/40 bg-card/30 backdrop-blur-xl supports-[backdrop-filter]:bg-card/30">
+    <nav className="sticky top-0 z-50 w-full border-b border-border bg-card shadow-sm">
       <div className="container flex h-16 items-center justify-between px-4">
         <NavLink to="/" className="flex items-center space-x-2">
           <span className="text-xl font-bold text-primary">Wiff Admin</span>

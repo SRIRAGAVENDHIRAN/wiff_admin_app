@@ -33,7 +33,7 @@ export default function Dashboard() {
       {/* Quick Stats */}
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4 max-w-5xl mx-auto">
         {stats.map(s => (
-          <div key={s.label} className="bg-card/60 backdrop-blur-md border border-border/50 rounded-lg p-4 text-center">
+          <div key={s.label} className="bg-card border border-border rounded-lg p-4 text-center">
             <s.icon className={`h-6 w-6 mx-auto mb-1 ${s.color}`} />
             <p className={`text-3xl font-bold ${s.color}`}>{s.value}</p>
             <p className="text-sm text-muted-foreground">{s.label}</p>
@@ -42,10 +42,10 @@ export default function Dashboard() {
       </div>
 
       {/* Tree Preview */}
-      <Card className="max-w-4xl mx-auto bg-card/40 backdrop-blur-md border-border/50">
+      <Card className="max-w-4xl mx-auto bg-card border-border">
         <CardHeader>
-          <CardTitle className="text-white flex items-center gap-2"><Plane className="h-5 w-5 text-primary" /> Trips Overview</CardTitle>
-          <CardDescription className="text-white/70">Your trip hierarchy at a glance</CardDescription>
+          <CardTitle className="text-foreground flex items-center gap-2"><Plane className="h-5 w-5 text-primary" /> Trips Overview</CardTitle>
+          <CardDescription>Your trip hierarchy at a glance</CardDescription>
         </CardHeader>
         <CardContent>
           {trips.length === 0 ? (
@@ -78,7 +78,7 @@ export default function Dashboard() {
               })}
             </div>
           )}
-          <Button variant="outline" className="w-full mt-4 border-white/30 hover:bg-white/10 hover:text-white" onClick={() => navigate("/trips")}>
+          <Button variant="outline" className="w-full mt-4" onClick={() => navigate("/trips")}>
             Manage Trips & Places →
           </Button>
         </CardContent>
@@ -89,7 +89,7 @@ export default function Dashboard() {
         {features.map((feature, index) => (
           <Card
             key={feature.title}
-            className="cursor-pointer hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border-2 hover:border-primary/50 animate-scale-in bg-card/20 backdrop-blur-md flex flex-col"
+            className="cursor-pointer hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border-2 hover:border-primary/50 animate-scale-in bg-card flex flex-col"
             style={{ animationDelay: `${index * 100}ms` }}
             onClick={() => navigate(feature.path)}
           >
@@ -97,11 +97,11 @@ export default function Dashboard() {
               <div className={`w-12 h-12 rounded-lg bg-gradient-to-br ${feature.gradient} flex items-center justify-center mb-4`}>
                 <feature.icon className="h-6 w-6 text-white" />
               </div>
-              <CardTitle className="text-xl text-white">{feature.title}</CardTitle>
-              <CardDescription className="text-base text-white/80">{feature.description}</CardDescription>
+              <CardTitle className="text-xl text-foreground">{feature.title}</CardTitle>
+              <CardDescription className="text-base">{feature.description}</CardDescription>
             </CardHeader>
             <CardContent>
-              <Button variant="outline" className="w-full border-2 border-white/30 hover:bg-white/10 hover:text-white">Manage now →</Button>
+              <Button variant="outline" className="w-full border-2">Manage now →</Button>
             </CardContent>
           </Card>
         ))}
