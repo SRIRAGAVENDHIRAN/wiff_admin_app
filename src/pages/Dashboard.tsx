@@ -1,19 +1,39 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
 import { useAppStore } from "@/lib/store";
-import { Plane, MapPin, Users, UserCheck, FolderOpen, ListChecks } from "lucide-react";
+import { getTotalBookings } from "@/api/booking";
+import { getAppHierarchy } from "@/api/app";
+import { Plane, MapPin, Users, UserCheck, FolderOpen, ListChecks, Calendar } from "lucide-react";
 
 export default function Dashboard() {
   const navigate = useNavigate();
   const { trips, subCategories, places, guides, assignments } = useAppStore();
+  const { data: totalApiBookings, isLoading: bookingsLoading } = useQuery({
+    queryKey: ["bookings", "total"],
+    queryFn: getTotalBookings,
+  });
+  const { data: appHierarchy = [], isLoading: hierarchyLoading } = useQuery({
+    queryKey: ["wiff", "appHierarchy"],
+    queryFn: getAppHierarchy,
+  });
+
+  const rootTripsCount = appHierarchy.length;
+  const totalPlacesFromApi = appHierarchy.reduce((sum, r) => sum + (r.children?.length ?? 0), 0);
 
   const stats = [
-    { label: "Trips", value: trips.length, icon: Plane, color: "text-primary" },
+    { label: "Trips", value: hierarchyLoading ? "…" : rootTripsCount || trips.length, icon: Plane, color: "text-primary" },
     { label: "Categories", value: subCategories.length, icon: FolderOpen, color: "text-primary" },
-    { label: "Places", value: places.length, icon: MapPin, color: "text-primary" },
+    { label: "Places", value: hierarchyLoading ? "…" : (totalPlacesFromApi || places.length), icon: MapPin, color: "text-primary" },
     { label: "Guides", value: guides.length, icon: Users, color: "text-secondary" },
     { label: "Assignments", value: assignments.length, icon: UserCheck, color: "text-secondary" },
+    {
+      label: "Bookings (API)",
+      value: bookingsLoading ? "…" : totalApiBookings ?? 0,
+      icon: Calendar,
+      color: "text-secondary",
+    },
   ];
 
   const features = [
@@ -31,7 +51,7 @@ export default function Dashboard() {
       </div>
 
       {/* Quick Stats */}
-      <div className="grid grid-cols-2 md:grid-cols-5 gap-4 max-w-5xl mx-auto">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 max-w-5xl mx-auto">
         {stats.map(s => (
           <div key={s.label} className="bg-card border border-border rounded-lg p-4 text-center">
             <s.icon className={`h-6 w-6 mx-auto mb-1 ${s.color}`} />
@@ -41,38 +61,43 @@ export default function Dashboard() {
         ))}
       </div>
 
-      {/* Tree Preview */}
+      {/* Trips Overview - Root nodes from API with total places */}
       <Card className="max-w-4xl mx-auto bg-card border-border">
         <CardHeader>
           <CardTitle className="text-foreground flex items-center gap-2"><Plane className="h-5 w-5 text-primary" /> Trips Overview</CardTitle>
-          <CardDescription>Your trip hierarchy at a glance</CardDescription>
+          <CardDescription>Root trips and their total places (from Wiff API)</CardDescription>
         </CardHeader>
         <CardContent>
-          {trips.length === 0 ? (
+          {hierarchyLoading ? (
+            <p className="text-muted-foreground text-center py-4">Loading trips…</p>
+          ) : appHierarchy.length === 0 && trips.length === 0 ? (
             <p className="text-muted-foreground text-center py-4">No trips yet. <button className="text-primary hover:underline" onClick={() => navigate("/trips")}>Create one</button></p>
+          ) : appHierarchy.length > 0 ? (
+            <div className="space-y-3">
+              {appHierarchy.map((root) => {
+                const placesCount = root.children?.length ?? 0;
+                return (
+                  <div key={root.nodeId} className="border border-border/30 rounded-lg p-3">
+                    <div className="flex items-center gap-2">
+                      <Plane className="h-4 w-4 text-primary" />
+                      <span className="font-semibold text-foreground">{root.nodeName ?? "Unnamed"}</span>
+                      <span className="text-xs text-muted-foreground ml-auto">{placesCount} places</span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           ) : (
             <div className="space-y-3">
-              {trips.map(trip => {
-                const subs = subCategories.filter(s => s.tripId === trip.id);
-                const tripPlaces = places.filter(p => p.tripId === trip.id);
+              {trips.map((trip) => {
+                const tripPlaces = places.filter(p => p.tripId === trip.id).length;
                 return (
                   <div key={trip.id} className="border border-border/30 rounded-lg p-3">
-                    <div className="flex items-center gap-2 mb-2">
+                    <div className="flex items-center gap-2">
                       <Plane className="h-4 w-4 text-primary" />
                       <span className="font-semibold text-foreground">{trip.name}</span>
-                      <span className="text-xs text-muted-foreground ml-auto">{subs.length} categories · {tripPlaces.length} places</span>
+                      <span className="text-xs text-muted-foreground ml-auto">{tripPlaces} places</span>
                     </div>
-                    {subs.length > 0 && (
-                      <div className="pl-6 space-y-1">
-                        {subs.map(sub => (
-                          <div key={sub.id} className="flex items-center gap-2 text-sm">
-                            <FolderOpen className="h-3.5 w-3.5 text-primary/70" />
-                            <span className="text-muted-foreground">{sub.name}</span>
-                            <span className="text-xs text-muted-foreground/60">({places.filter(p => p.subCategoryId === sub.id).length} places)</span>
-                          </div>
-                        ))}
-                      </div>
-                    )}
                   </div>
                 );
               })}
